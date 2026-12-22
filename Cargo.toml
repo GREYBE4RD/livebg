@@ -1,0 +1,23 @@
+[package]
+name = "livebg"
+version = "1.1.0"
+edition = "2021"
+description = "Minimal animated wallpaper for Wayland layer-shell compositors"
+publish = false
+license = "GPL-3.0-only"
+repository = "https://github.com/GREYBE4RD/livebg"
+readme = "README.md"
+rust-version = "1.86"
+
+[dependencies]
+libc = "0.2"
+libloading = "0.8"
+glow = "0.16"
+wayland-client = "0.31"
+wayland-backend = { version = "0.3", features = ["client_system", "dlopen"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
